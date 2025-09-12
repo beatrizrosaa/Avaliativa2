@@ -33,7 +33,7 @@ const DateForm: React.FC<DateFormProps> = ({ onCalculate, defaultValues, title, 
       <h2 className="text-2xl font-bold mb-2 text-gray-800">{title}</h2>
       <p className="text-gray-500 mb-6">{description}</p>
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <div className="flex gap-4 md:gap-8 max-w-lg">
+        <div className="flex flex-wrap gap-4 gap-y-4 md:gap-10 w-full max-w-lg">
           <DateInput label="Dia" placeholder="DD" name="day" register={register} error={errors.day} maxValue={31} />
           <DateInput label="Mês" placeholder="MM" name="month" register={register} error={errors.month} maxValue={12} />
           <DateInput label="Ano" placeholder="AAAA" name="year" register={register} error={errors.year} maxValue={new Date().getFullYear() + 100} />
