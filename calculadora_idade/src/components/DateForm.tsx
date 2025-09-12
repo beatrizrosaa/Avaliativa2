@@ -2,7 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import type { SubmitHandler } from "react-hook-form";
 import type { FormInputs } from "../types";
-import DateInput from "./DateIpunt";
+import DateInput from "./DateInput";
 
 interface DateFormProps {
   onCalculate: (data: FormInputs) => void;
@@ -14,7 +14,7 @@ interface DateFormProps {
 const DateForm: React.FC<DateFormProps> = ({ onCalculate, defaultValues, title, description }) => {
   const { register, handleSubmit, formState: { errors }, setError } = useForm<FormInputs>({ defaultValues });
 
-  const onSubmit: SubmitHandler<FormInputs> = (data) => {
+  const onSubmit: SubmitHandler<FormInputs> = (data: FormInputs) => {
     const { day, month, year } = data;
     const date = new Date(year, month - 1, day);
 
